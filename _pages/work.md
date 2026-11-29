@@ -66,7 +66,7 @@ excerpt: "Full role history across clinical computer vision, MLOps, analytics in
     <li id="exp-iqgateway">
       <article class="exp-detail-card">
         <div class="exp-detail-top">
-          <a class="exp-detail-brand" href="https://www.torsha.ai/" target="_blank" rel="noopener noreferrer">
+          <a class="exp-detail-brand" href="https://iqgateway.com/" target="_blank" rel="noopener noreferrer">
             <div class="logo-badge"><img class="logo-invert" src="{{ '/images/logos/iqgateway.png' | relative_url }}" alt="iQGateway logo"></div>
             <div>
               <span class="exp-detail-company">iQGateway ↗</span>
@@ -87,13 +87,13 @@ excerpt: "Full role history across clinical computer vision, MLOps, analytics in
     <li id="exp-primefocus">
       <article class="exp-detail-card">
         <div class="exp-detail-top">
-          <div class="exp-detail-brand">
+          <a class="exp-detail-brand" href="https://www.primefocus.com/" target="_blank" rel="noopener noreferrer">
             <div class="logo-badge"><img class="logo-lighten" src="{{ '/images/logos/primefocus.png' | relative_url }}" alt="Prime Focus Technologies logo"></div>
             <div>
-              <span class="exp-detail-company">Prime Focus Technologies</span>
+              <span class="exp-detail-company">Prime Focus Technologies ↗</span>
               <span class="exp-detail-role"> · Machine Learning Intern</span>
             </div>
-          </div>
+          </a>
           <span class="exp-date">Aug 2020 - Oct 2020</span>
         </div>
         <p class="exp-detail-summary">Evaluated deep learning audio source separation models for media production pipelines, starting with isolating human voices from background audio.</p>
@@ -106,29 +106,29 @@ excerpt: "Full role history across clinical computer vision, MLOps, analytics in
     </li>
   </ul>
 
-  <section class="edu-block" aria-labelledby="edu-heading">
+  <section class="edu-block" id="education" aria-labelledby="edu-heading">
     <div class="sec-head" style="margin-bottom:14px;">
-      <h2 class="sec-label" id="edu-heading">Education</h2>
+      <h2 class="sec-label" id="edu-heading"><a class="sec-anchor" href="#education">Education <span class="sec-hash" aria-hidden="true">#</span></a></h2>
     </div>
     <ul class="exp-compact-list">
       <li>
-        <div class="exp-compact-row">
+        <a class="exp-compact-row" href="https://www.ncsu.edu/" target="_blank" rel="noopener noreferrer">
           <div class="logo-badge full-bleed"><img src="{{ '/images/logos/ncsu.png' | relative_url }}" alt="NC State logo"></div>
           <div>
-            <p class="exp-title-line"><span class="exp-company">North Carolina State University</span> <span class="exp-role">· M.S. Electrical Engineering</span></p>
+            <p class="exp-title-line"><span class="exp-company">North Carolina State University ↗</span> <span class="exp-role">· M.S. Electrical Engineering</span></p>
             <p class="exp-one-liner">GPA 4.0 · Generative AI for Systems, Trustworthy AI for Software Engineering, Neural Networks.</p>
           </div>
           <span class="exp-date">Aug 2025 - May 2027</span>
-        </div>
+        </a>
       </li>
       <li>
-        <div class="exp-compact-row">
+        <a class="exp-compact-row" href="https://www.manipal.edu/mit.html" target="_blank" rel="noopener noreferrer">
           <div class="logo-badge"><img src="{{ '/images/logos/manipal.png' | relative_url }}" alt="MAHE Manipal logo"></div>
           <div>
-            <p class="exp-title-line"><span class="exp-company">Manipal Institute of Technology</span> <span class="exp-role">· B.Tech Electrical &amp; Electronics Engineering</span></p>
+            <p class="exp-title-line"><span class="exp-company">Manipal Institute of Technology ↗</span> <span class="exp-role">· B.Tech Electrical &amp; Electronics Engineering</span></p>
           </div>
           <span class="exp-date">Jul 2018 - Aug 2022</span>
-        </div>
+        </a>
       </li>
     </ul>
   </section>

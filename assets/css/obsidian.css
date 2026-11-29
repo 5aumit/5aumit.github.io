@@ -63,6 +63,7 @@ a:focus-visible, button:focus-visible {
   padding: 36px 44px 0;
 }
 .site-nav {
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -75,6 +76,27 @@ a:focus-visible, button:focus-visible {
   color: var(--fg);
   text-decoration: none;
 }
+.nav-toggle {
+  display: none;
+  appearance: none;
+  background: transparent;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  color: var(--fg);
+  width: 38px;
+  height: 38px;
+  border-radius: 8px;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  transition: border-color 140ms ease, color 140ms ease;
+}
+.nav-toggle:hover {
+  border-color: var(--accent);
+  color: var(--accent);
+}
+.nav-toggle .icon-close { display: none; }
+.nav-toggle[aria-expanded="true"] .icon-menu { display: none; }
+.nav-toggle[aria-expanded="true"] .icon-close { display: block; }
 .nav-links {
   display: flex;
   flex-wrap: wrap;
@@ -220,6 +242,23 @@ a:focus-visible, button:focus-visible {
   color: var(--muted);
   margin: 0;
 }
+.sec-anchor {
+  color: inherit;
+  text-decoration: none;
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  transition: color 140ms ease;
+}
+.sec-anchor .sec-hash {
+  opacity: 0;
+  color: var(--accent);
+  transition: opacity 140ms ease;
+}
+.sec-anchor:hover { color: var(--fg); }
+.sec-anchor:hover .sec-hash,
+.sec-anchor:focus-visible .sec-hash { opacity: 1; }
+section[id], li[id] { scroll-margin-top: 32px; }
 .sec-action {
   font-family: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
   font-size: 12.5px;
@@ -702,20 +741,36 @@ a.exp-detail-brand:hover .exp-detail-company { color: var(--accent); }
   transition: color 140ms ease;
 }
 .site-footer a:hover { color: var(--accent); }
-.motion-btn {
+.scroll-top-btn {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  z-index: 20;
   appearance: none;
-  background: transparent;
-  border: 1px solid rgba(255,255,255,0.14);
-  color: var(--muted);
-  font-family: inherit;
-  font-size: 11px;
-  padding: 3px 8px;
-  border-radius: 5px;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 8px 12px;
+  background: rgba(20, 20, 24, 0.9);
+  backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 8px;
+  color: var(--sub);
+  font-family: 'JetBrains Mono', ui-monospace, monospace;
+  font-size: 12px;
   cursor: pointer;
-  transition: color 140ms ease, border-color 140ms ease;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(8px);
+  transition: opacity 180ms ease, transform 180ms ease, color 140ms ease, border-color 140ms ease;
 }
-.motion-btn:hover {
-  color: var(--fg);
+.scroll-top-btn.visible {
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+.scroll-top-btn:hover {
+  color: var(--accent);
   border-color: var(--accent);
 }
 
@@ -724,7 +779,32 @@ a.exp-detail-brand:hover .exp-detail-company { color: var(--accent); }
   .first-fold { padding: 0 20px 24px; }
   .content-col { padding: 36px 20px 36px; }
   .footer-shell { padding: 0 20px 40px; }
-  .nav-links { gap: 16px; font-size: 14px; }
+  .nav-toggle { display: inline-flex; }
+  .nav-links {
+    display: none;
+    position: absolute;
+    top: calc(100% + 12px);
+    left: 0;
+    right: 0;
+    flex-direction: column;
+    gap: 0;
+    padding: 8px;
+    background: rgba(20, 20, 24, 0.96);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-radius: 10px;
+    box-shadow: 0 14px 32px rgba(0, 0, 0, 0.45);
+    z-index: 30;
+  }
+  .nav-links.open { display: flex; }
+  .nav-links a {
+    padding: 12px 14px;
+    border-radius: 7px;
+    font-size: 15px;
+  }
+  .nav-links a:hover, .nav-links a.cur {
+    background: rgba(255, 255, 255, 0.04);
+  }
   .hero-main { grid-template-columns: 1fr; gap: 22px; padding: 28px 0; }
   .avatar-wrap { width: 140px; height: 140px; }
   .exp-compact-row { grid-template-columns: 44px 1fr; align-items: start; }

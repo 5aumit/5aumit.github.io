@@ -1,32 +1,47 @@
 (function () {
+  // Mobile navigation hamburger toggle
+  const navToggle = document.getElementById('nav-toggle');
+  const navLinks = document.getElementById('nav-links');
+  if (navToggle && navLinks) {
+    function setNavOpen(open) {
+      navToggle.setAttribute('aria-expanded', String(open));
+      navLinks.classList.toggle('open', open);
+    }
+    navToggle.addEventListener('click', (e) => {
+      e.stopPropagation();
+      setNavOpen(navToggle.getAttribute('aria-expanded') !== 'true');
+    });
+    navLinks.querySelectorAll('a').forEach((link) => {
+      link.addEventListener('click', () => setNavOpen(false));
+    });
+    document.addEventListener('click', (e) => {
+      if (navLinks.classList.contains('open') && !e.target.closest('.site-nav')) {
+        setNavOpen(false);
+      }
+    });
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && navLinks.classList.contains('open')) {
+        setNavOpen(false);
+        navToggle.focus();
+      }
+    });
+  }
+
+  // Scroll-to-top button
+  const scrollTopBtn = document.getElementById('scroll-top-btn');
+  if (scrollTopBtn) {
+    window.addEventListener('scroll', () => {
+      scrollTopBtn.classList.toggle('visible', window.scrollY > 360);
+    }, { passive: true });
+    scrollTopBtn.addEventListener('click', () => {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  }
+
   const canvas = document.getElementById('phaser-canvas');
   if (!canvas) return;
   const ctx = canvas.getContext('2d');
-  const toggleBtn = document.getElementById('phaser-toggle');
   const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  let paused = reducedMotion;
-  try {
-    const saved = sessionStorage.getItem('phaser-paused');
-    if (saved === '1') paused = true;
-    else if (saved === '0' && !reducedMotion) paused = false;
-  } catch (_) {}
-
-  function syncButton() {
-    if (!toggleBtn) return;
-    toggleBtn.textContent = paused ? 'play wave' : 'pause wave';
-    toggleBtn.setAttribute('aria-pressed', String(paused));
-  }
-  syncButton();
-
-  if (toggleBtn) {
-    toggleBtn.addEventListener('click', () => {
-      paused = !paused;
-      try { sessionStorage.setItem('phaser-paused', paused ? '1' : '0'); } catch (_) {}
-      syncButton();
-      if (!paused) draw(time);
-    });
-  }
 
   const prismStops = [
     [200, 90, 50],   // burnt rust #C85A32
@@ -182,12 +197,12 @@
   draw(time);
   window.addEventListener('resize', () => { resize(); draw(time); });
 
-  let last = 0;
-  function loop(now) {
-    if (now - last > 33) {
-      const dt = Math.min(0.05, (now - last) / 1000);
-      last = now;
-      if (!paused) {
+  if (!reducedMotion) {
+    let last = 0;
+    function loop(now) {
+      if (now - last > 33) {
+        const dt = Math.min(0.05, (now - last) / 1000);
+        last = now;
         time += dt * 0.9;
         for (let i = ripples.length - 1; i >= 0; i--) {
           ripples[i].age += dt;
@@ -195,8 +210,8 @@
         }
         draw(time);
       }
+      requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
   }
-  requestAnimationFrame(loop);
 })();

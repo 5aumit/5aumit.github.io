@@ -37,7 +37,7 @@ redirect_from:
 <main class="content-col">
   <section class="sec" id="experience" aria-labelledby="home-exp-heading">
     <div class="sec-head">
-      <h2 class="sec-label" id="home-exp-heading">Work Experience</h2>
+      <h2 class="sec-label" id="home-exp-heading"><a class="sec-anchor" href="#experience">Work Experience <span class="sec-hash" aria-hidden="true">#</span></a></h2>
       <a class="sec-action" href="{{ '/experience/' | relative_url }}">Read in detail →</a>
     </div>
     <ul class="exp-compact-list">
@@ -86,34 +86,34 @@ redirect_from:
 
   <section class="sec" id="education" aria-labelledby="home-edu-heading">
     <div class="sec-head">
-      <h2 class="sec-label" id="home-edu-heading">Education</h2>
+      <h2 class="sec-label" id="home-edu-heading"><a class="sec-anchor" href="#education">Education <span class="sec-hash" aria-hidden="true">#</span></a></h2>
     </div>
     <ul class="exp-compact-list">
       <li>
-        <div class="exp-compact-row">
+        <a class="exp-compact-row" href="https://www.ncsu.edu/" target="_blank" rel="noopener noreferrer">
           <div class="logo-badge full-bleed"><img src="{{ '/images/logos/ncsu.png' | relative_url }}" alt="NC State logo"></div>
           <div>
-            <p class="exp-title-line"><span class="exp-company">North Carolina State University</span> <span class="exp-role">· M.S. Electrical Engineering</span></p>
+            <p class="exp-title-line"><span class="exp-company">North Carolina State University ↗</span> <span class="exp-role">· M.S. Electrical Engineering</span></p>
             <p class="exp-one-liner">GPA 4.0 · Coursework: Generative AI for Systems, Trustworthy AI for Software Engineering, Neural Networks.</p>
           </div>
           <span class="exp-date">Aug 2025 - May 2027</span>
-        </div>
+        </a>
       </li>
       <li>
-        <div class="exp-compact-row">
+        <a class="exp-compact-row" href="https://www.manipal.edu/mit.html" target="_blank" rel="noopener noreferrer">
           <div class="logo-badge"><img src="{{ '/images/logos/manipal.png' | relative_url }}" alt="MAHE Manipal logo"></div>
           <div>
-            <p class="exp-title-line"><span class="exp-company">Manipal Institute of Technology</span> <span class="exp-role">· B.Tech Electrical &amp; Electronics Engineering</span></p>
+            <p class="exp-title-line"><span class="exp-company">Manipal Institute of Technology ↗</span> <span class="exp-role">· B.Tech Electrical &amp; Electronics Engineering</span></p>
           </div>
           <span class="exp-date">Jul 2018 - Aug 2022</span>
-        </div>
+        </a>
       </li>
     </ul>
   </section>
 
   <section class="sec" id="projects" aria-labelledby="home-proj-heading">
     <div class="sec-head">
-      <h2 class="sec-label" id="home-proj-heading">Projects</h2>
+      <h2 class="sec-label" id="home-proj-heading"><a class="sec-anchor" href="#projects">Projects <span class="sec-hash" aria-hidden="true">#</span></a></h2>
     </div>
     <ul class="proj-list">
       <li>
@@ -171,7 +171,7 @@ redirect_from:
 
   <section class="sec" id="publications" aria-labelledby="home-pub-heading">
     <div class="sec-head">
-      <h2 class="sec-label" id="home-pub-heading">Publications</h2>
+      <h2 class="sec-label" id="home-pub-heading"><a class="sec-anchor" href="#publications">Publications <span class="sec-hash" aria-hidden="true">#</span></a></h2>
     </div>
     <div>
       <a class="pub-row" href="{{ '/publication/Genki/' | relative_url }}">
@@ -193,7 +193,7 @@ redirect_from:
 
   <section class="sec" id="music" aria-labelledby="home-music-heading">
     <div class="sec-head">
-      <h2 class="sec-label" id="home-music-heading">Music</h2>
+      <h2 class="sec-label" id="home-music-heading"><a class="sec-anchor" href="#music">Music <span class="sec-hash" aria-hidden="true">#</span></a></h2>
       <a class="sec-action" href="{{ '/music/' | relative_url }}">More on Music →</a>
     </div>
     <p style="font-size:16px;line-height:1.68;color:var(--body);margin:0 0 16px;max-width:680px;">Music is how I express myself outside engineering, from digging through psychedelic rock, metal, hip-hop, and electronic records to writing and releasing my own tracks.</p>
