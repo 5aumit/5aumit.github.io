@@ -179,15 +179,15 @@
         const ch = glyphs[idx];
         if (ch === ' ') continue;
 
-        const prismStrength = Math.min(1, reactive * 1.15 + Math.max(0, field - 0.52) * 0.95);
+        const prismStrength = Math.min(1, reactive * 1.2 + Math.max(0, field - 0.36) * 1.15);
         const [pr, pg, pb] = samplePrism(colorPhase);
-        const ar = 152, ag = 152, ab = 162;
+        const ar = 160, ag = 160, ab = 172;
         const rr = Math.round(ar + (pr - ar) * prismStrength);
         const gg = Math.round(ag + (pg - ag) * prismStrength);
         const bb = Math.round(ab + (pb - ab) * prismStrength);
 
-        const alpha = 0.055 + field * 0.25 + reactive * 0.5;
-        ctx.fillStyle = 'rgba(' + rr + ',' + gg + ',' + bb + ',' + Math.min(0.84, alpha).toFixed(3) + ')';
+        const alpha = 0.08 + field * 0.36 + reactive * 0.52;
+        ctx.fillStyle = 'rgba(' + rr + ',' + gg + ',' + bb + ',' + Math.min(0.9, alpha).toFixed(3) + ')';
         ctx.fillText(ch, px, py);
       }
     }
