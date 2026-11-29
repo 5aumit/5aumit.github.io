@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% if page.title %}{{ page.title }} - {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
+  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | escape }}">
+  <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+
+  <!-- OpenGraph / Social -->
+  <meta property="og:title" content="{% if page.title %}{{ page.title }} - {{ site.title }}{% else %}{{ site.title }}{% endif %}">
+  <meta property="og:description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | escape }}">
+  <meta property="og:type" content="{% if page.layout == 'detail' %}article{% else %}website{% endif %}">
+  <meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
+  <meta property="og:image" content="{{ '/images/saumit.jpg' | absolute_url }}">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#111113">
+
+  <!-- Favicons -->
+  <link rel="icon" type="image/svg+xml" href="{{ '/images/favicon.svg?v=2' | relative_url }}">
+
+  <!-- Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="{{ '/assets/css/obsidian.css' | relative_url }}">
+</head>
+<body>
+  <canvas id="phaser-canvas" aria-hidden="true"></canvas>
+  <div class="page-veil" aria-hidden="true"></div>
+
+  <div class="top-shell">
+    <nav class="site-nav" aria-label="Main navigation">
+      <a class="brand" href="{{ '/' | relative_url }}">saumit paul</a>
+      <div class="nav-links">
+        <a href="{{ '/' | relative_url }}"{% if page.nav_active == 'home' %} class="cur"{% endif %}>Home</a>
+        <a href="{{ '/experience/' | relative_url }}"{% if page.nav_active == 'experience' %} class="cur"{% endif %}>Experience</a>
+        <a href="{{ '/#projects' | relative_url }}"{% if page.nav_active == 'projects' %} class="cur"{% endif %}>Projects</a>
+        <a href="{{ '/music/' | relative_url }}"{% if page.nav_active == 'music' %} class="cur"{% endif %}>Music</a>
+        <a href="{{ '/files/Resume.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">CV</a>
+      </div>
+    </nav>
+  </div>
+
+  <div class="page-body">
+    {{ content }}
+  </div>
+
+  <div class="footer-shell">
+    <footer class="site-footer">
+      <div class="footer-left">
+        <span>plain html, monospace type, and an ascii phaser</span>
+        <button class="motion-btn" id="phaser-toggle" type="button" aria-label="Pause or play background animation">pause</button>
+      </div>
+      <div class="footer-links">
+        <a href="https://github.com/5aumit" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://linkedin.com/in/saumitpaul" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+        <a href="https://scholar.google.com/citations?user=zkD8v5AAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Scholar</a>
+        <a href="https://open.spotify.com/artist/199qedfQu4uIDI4CV0ApVi" target="_blank" rel="noopener noreferrer">Spotify</a>
+        <a href="https://music.apple.com/us/artist/saumit-paul/1515312420" target="_blank" rel="noopener noreferrer">Apple Music</a>
+      </div>
+    </footer>
+  </div>
+
+  <script src="{{ '/assets/js/phaser.js' | relative_url }}" defer></script>
+</body>
+</html>

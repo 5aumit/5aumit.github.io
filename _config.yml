@@ -173,6 +173,10 @@ exclude:
   - .github
   - .jekyll-assets-cache
   - .sass-cache
+  - .scratch
+  - DESIGN.md
+  - CONTEXT.md
+  - GUIDE.md
   - assets/js/_main.js
   - assets/js/plugins
   - assets/js/vendor

@@ -1,10 +1,62 @@
 ---
-layout: single
+layout: obsidian
+nav_active: music
 permalink: /music/
 title: "Music"
-author_profile: true
+excerpt: "Original releases on Spotify and Apple Music, Chords & Co. college music club presidency, and favorite genres."
 ---
 
-{% for post in site.music %}
-  {% include archive-single.html %}
-{% endfor %}
+<main class="content-col">
+  <header class="work-header">
+    <a class="back-link" href="{{ '/' | relative_url }}">← Back to Home</a>
+    <h1>Music</h1>
+    <p>Writing, producing, and listening outside engineering. Original releases, college music club leadership, and the genres I keep coming back to.</p>
+  </header>
+
+  <section class="sec" aria-labelledby="music-releases-heading">
+    <div class="sec-head">
+      <h2 class="sec-label" id="music-releases-heading">Original Releases</h2>
+    </div>
+    <p class="exp-detail-summary">I write and produce my own music, mostly chasing a sound somewhere between Pink Floyd and The Beatles. My tracks are available on streaming platforms:</p>
+    <div class="quick-links" style="font-family:'JetBrains Mono',monospace;font-size:14px;">
+      <a class="accent" href="https://open.spotify.com/artist/199qedfQu4uIDI4CV0ApVi" target="_blank" rel="noopener noreferrer">Spotify ↗</a>
+      <a class="accent" href="https://music.apple.com/us/artist/saumit-paul/1515312420" target="_blank" rel="noopener noreferrer">Apple Music ↗</a>
+    </div>
+  </section>
+
+  <section class="sec" aria-labelledby="music-club-heading">
+    <div class="sec-head">
+      <h2 class="sec-label" id="music-club-heading">Leadership &amp; Collaborations</h2>
+    </div>
+    <article class="exp-detail-card" style="border-bottom:none;padding-bottom:0;">
+      <div class="exp-detail-top">
+        <a class="exp-detail-brand" href="https://www.instagram.com/chords.co/?hl=en" target="_blank" rel="noopener noreferrer">
+          <div class="logo-badge"><img class="logo-invert" src="{{ '/images/logos/chords.png' | relative_url }}" alt="Chords &amp; Co. logo"></div>
+          <div>
+            <span class="exp-detail-company">Chords &amp; Co. ↗</span>
+            <span class="exp-detail-role"> · President, College Music Club</span>
+          </div>
+        </a>
+        <span class="exp-date">Apr 2020 - May 2021</span>
+      </div>
+      <p class="exp-detail-summary">Served as president of the college music club during undergrad at Manipal Institute of Technology, running the entire club remotely through the COVID-19 year.</p>
+      <ul class="exp-bullets">
+        <li>Shifted club operations, performances, and community engagement completely online during the pandemic year.</li>
+        <li>Led content development, original music production, and technical/creative workshops for club members.</li>
+        <li>Organized cross-club collaborations across campus and partnered with Ogilvy, producing the soundtrack for the <a href="https://www.facebook.com/Wheresthedna/videos/1030571364120064/" target="_blank" rel="noopener noreferrer">Where's the DNA campaign video ↗</a> on preserving DNA evidence after sexual assault.</li>
+      </ul>
+    </article>
+  </section>
+
+  <section class="sec" aria-labelledby="music-listening-heading">
+    <div class="sec-head">
+      <h2 class="sec-label" id="music-listening-heading">In Heavy Rotation</h2>
+    </div>
+    <p class="exp-detail-summary" style="margin-bottom:10px;">Most of what I listen to sits across psychedelic rock, rock, metal, hip-hop, and electronic.</p>
+    <p class="exp-stack"><span>genres:</span> Psychedelic Rock · Rock · Metal · Hip-Hop · Electronic</p>
+  </section>
+
+  <div class="btn-row">
+    <a class="action-btn" href="{{ '/' | relative_url }}">← Back to Home</a>
+  </div>
+</main>

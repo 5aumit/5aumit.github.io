@@ -1,18 +1,35 @@
 ---
-layout: archive
-title: "Publications"
+layout: obsidian
 permalink: /publications/
-author_profile: true
+title: "Publications"
+excerpt: "Conference presentations and peer-reviewed work in medical AI."
 ---
 
-{% include base_path %}
+<main class="content-col">
+  <header class="work-header">
+    <a class="back-link" href="{{ '/' | relative_url }}">← Back to Home</a>
+    <h1>Publications</h1>
+    <p>Conference presentations and peer-reviewed work in clinical chest X-ray AI.</p>
+  </header>
 
-<p class="revamp-lede">Conference presentations and peer-reviewed work.</p>
+  <div>
+    <a class="pub-row" href="{{ '/publication/Genki/' | relative_url }}">
+      <div class="pub-thumb"><img src="{{ '/images/writing/jrm2025-genki.png' | relative_url }}" alt="JRM 2025 Genki figure"></div>
+      <div>
+        <h3 class="pub-title">Artificial intelligence as a proficient tool in detecting pulmonary tuberculosis in massive population screening programs: a case study in Chennai, India</h3>
+        <p class="proj-meta" style="margin:0;">2025 · Journal of Rural Medicine</p>
+      </div>
+    </a>
+    <a class="pub-row" href="{{ '/publication/DeepTek-CXR-Analyzer/' | relative_url }}">
+      <div class="pub-thumb"><img src="{{ '/images/writing/ecr2024-poster.png' | relative_url }}" alt="ECR 2024 poster"></div>
+      <div>
+        <h3 class="pub-title">A Comprehensive Evaluation of DeepTek CXR Analyzer in Detecting and Localising Suspicious Findings in Chest X-rays</h3>
+        <p class="proj-meta" style="margin:0;">2024 · European Congress of Radiology</p>
+      </div>
+    </a>
+  </div>
 
-<ul class="writing-list">
-{% comment %} Prototype order: ECR 2024 then JRM 2025 (date ascending). {% endcomment %}
-{% assign pubs = site.publications | sort: "date" %}
-{% for post in pubs %}
-  {% include writing-row.html post=post %}
-{% endfor %}
-</ul>
+  <div class="btn-row">
+    <a class="action-btn" href="{{ '/' | relative_url }}">← Back to Home</a>
+  </div>
+</main>

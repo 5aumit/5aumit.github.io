@@ -1,0 +1,33 @@
+---
+layout: obsidian
+---
+
+<main class="content-col">
+  <header class="work-header">
+    <a class="back-link" href="{{ '/' | relative_url }}">← Back to Home</a>
+    {% if page.meta %}<p class="detail-meta">{{ page.meta }}</p>{% endif %}
+    <div class="detail-header-row">
+      <div class="detail-header-main">
+        <h1>{{ page.display_title | default: page.title }}</h1>
+        {% if page.subtitle or page.excerpt %}
+        <p>{{ page.subtitle | default: page.excerpt }}</p>
+        {% endif %}
+      </div>
+      {% if page.links and page.links.size > 0 %}
+      <div class="detail-header-actions">
+        {% for item in page.links %}
+        <a class="action-btn{% if item.primary %} primary{% endif %}" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.label }} ↗</a>
+        {% endfor %}
+      </div>
+      {% endif %}
+    </div>
+  </header>
+
+  <div class="detail-body">
+    {{ content }}
+
+    <div class="btn-row">
+      <a class="action-btn" href="{{ '/' | relative_url }}">← Back to Home</a>
+    </div>
+  </div>
+</main>

@@ -1,37 +1,30 @@
 ---
-layout: single
+layout: detail
+nav_active: projects
 title: "SetScout"
+meta: "LangGraph · Hugging Face · Kaggle · Pydantic"
 excerpt: "Agentic dataset discovery from natural-language requirements to ranked reports across Hugging Face and Kaggle catalogs."
 collection: portfolio
-header:
-  teaser: /images/work/setscout.svg
+links:
+  - label: "GitHub"
+    url: "https://github.com/5aumit/setscout"
+    primary: true
+  - label: "DeepWiki"
+    url: "https://deepwiki.com/5aumit/setscout"
 ---
 
-<div class="work-detail">
-
-<p class="revamp-meta">LangGraph · Hugging Face · Kaggle</p>
-
-<img class="work-detail__img" src="/images/work/setscout.svg" alt="SetScout pipeline diagram">
+<figure class="detail-figure">
+  <div class="detail-figure-box padded"><img src="{{ '/images/work/setscout.svg' | relative_url }}" alt="SetScout pipeline diagram"></div>
+  <figcaption>Four-node LangGraph dataset discovery pipeline.</figcaption>
+</figure>
 
 <h2>Problem</h2>
-<p>Finding the right public dataset means tab-hopping across Hugging Face, skimming READMEs, and mentally scoring fit against your constraints. SetScout automates that loop: describe what you need in plain language, and a four-node LangGraph pipeline searches sources, fetches evidence, and returns a structured markdown report with per-dataset requirement checks and rankings.</p>
+<p>Finding the right public dataset usually means tab-hopping across catalogs, skimming READMEs, and manually checking constraints. SetScout turns a plain-language description into a structured markdown report with per-dataset requirement checks and rankings.</p>
 
 <h2>Pipeline</h2>
-<p><strong>Decomposer.</strong> Turns form inputs into a <code>SearchSpec</code> with keywords, MeSH terms, sources, and hard constraints. LLM with rule-based fallback.</p>
-<p><strong>Searcher.</strong> Parallel async search across Hugging Face and Kaggle. Returns up to 8 candidates.</p>
-<p><strong>Gather evidence.</strong> Fetches dataset cards and README excerpts in parallel.</p>
-<p><strong>Evaluator.</strong> Single batch LLM call scores all candidates: requirement checks, known issues, fit summaries, and final ranking.</p>
-
-<h2>Stack</h2>
-<p>LangGraph, LangChain, Pydantic, Gemini API. Optional Langfuse tracing and Kaggle credentials for extended search.</p>
-
-<h2>Status</h2>
-<p>Active development. A Gradio UI and Hugging Face Spaces deployment are in progress; live demo coming soon.</p>
-
-<div class="btn-row">
-  <a class="revamp-btn revamp-btn--primary" href="https://github.com/5aumit/setscout">GitHub</a>
-  <a class="revamp-btn revamp-btn--primary" href="https://deepwiki.com/5aumit/setscout">DeepWiki</a>
-  <a class="revamp-btn revamp-btn--secondary" href="/work/">Back to Work</a>
-</div>
-
-</div>
+<ul class="exp-bullets">
+  <li><strong>Decomposer:</strong> Converts user requirements into a structured <code>SearchSpec</code> (keywords, MeSH terms, sources, and hard constraints) with rule-based fallback.</li>
+  <li><strong>Searcher:</strong> Runs parallel async searches across Hugging Face and Kaggle, returning up to 8 candidate datasets.</li>
+  <li><strong>Gather evidence:</strong> Fetches dataset cards and README excerpts asynchronously for every candidate.</li>
+  <li><strong>Evaluator:</strong> Scores all candidates in a single batch LLM call with structured Pydantic outputs, requirement checks, known issues, and final ranking.</li>
+</ul>
