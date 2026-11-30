@@ -1,14 +1,20 @@
 ---
-layout: archive
-title: "Portfolio"
+layout: obsidian
+nav_active: projects
 permalink: /portfolio/
-author_profile: true
+redirect_from:
+  - /projects/
+title: "Projects"
+heading: "projects"
+lede: "things I built for coursework and for myself."
+excerpt: "Coursework and personal projects in LLM security, agents, simulation, and medical imaging."
 ---
 
-{% include base_path %}
-
-
-{% for post in site.portfolio %}
-  {% include archive-single.html %}
-{% endfor %}
-
+<main class="page wrap">
+<div class="cards">
+<a class="card" href="{{ '/portfolio/trust-issues/' | relative_url }}"><span class="thumb"><img src="{{ '/assets/images/trust-issues/guardrail-pipeline.png' | relative_url }}" alt="" loading="lazy"></span><b>Trust Issues</b><span>security for coding agents</span></a>
+<a class="card" href="{{ '/portfolio/genai-cache-policies/' | relative_url }}"><span class="thumb"><img src="{{ '/assets/images/genai-cache-policies/main-loop-report.png' | relative_url }}" alt="" loading="lazy"></span><b>LLMs for cache policy design</b><span>LLMs proposing cache replacement policies</span></a>
+<a class="card" href="{{ '/portfolio/setscout/' | relative_url }}"><span class="thumb"><img src="{{ '/images/work/setscout.svg' | relative_url }}" alt="" loading="lazy"></span><b>SetScout</b><span>finding datasets by describing them</span></a>
+<a class="card" href="{{ '/portfolio/dlba-pruning-cxr/' | relative_url }}"><span class="thumb"><img src="{{ '/assets/images/dlba-pruning-cxr/overall-auroc.png' | relative_url }}" alt="" loading="lazy"></span><b>pruning CXR models</b><span>what pruning does to accuracy and fairness</span></a>
+<a class="card card-floki" href="{{ '/portfolio/floki/' | relative_url }}"><span class="thumb fill"><img src="{{ '/assets/images/floki-banner.png' | relative_url }}" alt="" loading="lazy"></span><b>Floki</b><span>questions for your experiment logs</span></a></div>
+</main>

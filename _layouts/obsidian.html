@@ -1,77 +1,98 @@
 <!DOCTYPE html>
+{%- assign is_home = false -%}{%- if page.url == '/' -%}{%- assign is_home = true -%}{%- endif -%}
+{%- assign active = page.nav_active -%}
+{%- assign back_url = '/' -%}{%- assign back_label = 'back home' -%}
+{%- if page.collection == 'portfolio' -%}{%- assign back_url = '/portfolio/' -%}{%- assign back_label = 'all projects' -%}{%- endif -%}
+{%- if page.collection == 'publications' -%}{%- assign back_url = '/publications/' -%}{%- assign back_label = 'all publications' -%}{%- assign active = 'publications' -%}{%- endif -%}
+{%- assign heading = page.heading | default: page.display_title | default: page.title -%}
+{%- assign lede = page.lede | default: page.subtitle -%}
+{%- if page.collection == 'portfolio' -%}{%- assign lede = page.excerpt -%}{%- endif -%}
+{%- assign site_name = site.title | downcase -%}
+{%- capture full_title -%}{% if is_home %}{{ site_name }}{% else %}{{ heading }} - {{ site_name }}{% endif %}{%- endcapture -%}
+{%- assign description = page.excerpt | default: site.description | strip_html | normalize_whitespace | escape %}
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>{% if page.title %}{{ page.title }} - {{ site.title }}{% else %}{{ site.title }}{% endif %}</title>
-  <meta name="description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | escape }}">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ full_title | strip }}</title>
+  <meta name="description" content="{{ description }}">
   <link rel="canonical" href="{{ page.url | replace: 'index.html', '' | absolute_url }}">
 
-  <!-- OpenGraph / Social -->
-  <meta property="og:title" content="{% if page.title %}{{ page.title }} - {{ site.title }}{% else %}{{ site.title }}{% endif %}">
-  <meta property="og:description" content="{{ page.excerpt | default: site.description | strip_html | normalize_whitespace | escape }}">
+  <meta property="og:title" content="{{ full_title | strip | escape }}">
+  <meta property="og:description" content="{{ description }}">
   <meta property="og:type" content="{% if page.layout == 'detail' %}article{% else %}website{% endif %}">
   <meta property="og:url" content="{{ page.url | replace: 'index.html', '' | absolute_url }}">
   <meta property="og:image" content="{{ '/images/saumit.jpg' | absolute_url }}">
   <meta name="twitter:card" content="summary">
-  <meta name="theme-color" content="#111113">
+  <meta name="theme-color" content="#0e0d0c">
 
-  <!-- Favicons -->
-  <link rel="icon" type="image/svg+xml" href="{{ '/images/favicon.svg?v=2' | relative_url }}">
+  <link rel="icon" type="image/svg+xml" href="{{ '/images/favicon.svg?v=3' | relative_url }}">
 
-  <!-- Typography -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Lora:wght@400;500&family=Onest:wght@400;500;600&display=swap" rel="stylesheet">
 
   <link rel="stylesheet" href="{{ '/assets/css/obsidian.css' | relative_url }}">
 </head>
-<body>
-  <canvas id="phaser-canvas" aria-hidden="true"></canvas>
-  <div class="page-veil" aria-hidden="true"></div>
+<body class="m{% unless is_home %} inner{% endunless %}" data-p="clay"{% if active %} data-page="{{ active }}"{% endif %}>
+  <script>try{var p=localStorage.getItem('palette');if(p)document.body.dataset.p=p}catch(e){}</script>
+  <!-- "opening": arriving from outside the site or reloading. the whole page, top bar included, fades in -->
+  <script>try{var n=performance.getEntriesByType('navigation')[0];if(!document.referrer.startsWith(location.origin+'/')||n&&n.type==='reload')document.body.classList.add('opening')}catch(e){}</script>
 
-  <div class="top-shell">
-    <nav class="site-nav" aria-label="Main navigation">
-      <a class="brand" href="{{ '/' | relative_url }}">saumit paul</a>
-      <button class="nav-toggle" id="nav-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="nav-links">
-        <svg class="icon-menu" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-          <line x1="3" y1="5.5" x2="17" y2="5.5"/>
-          <line x1="3" y1="10" x2="17" y2="10"/>
-          <line x1="3" y1="14.5" x2="17" y2="14.5"/>
-        </svg>
-        <svg class="icon-close" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true">
-          <line x1="4.5" y1="4.5" x2="15.5" y2="15.5"/>
-          <line x1="15.5" y1="4.5" x2="4.5" y2="15.5"/>
-        </svg>
-      </button>
+  <div class="fold">
+    <canvas id="bg" aria-hidden="true"></canvas>
+
+    <nav class="wrap" aria-label="main">
+      <b><a href="{{ '/' | relative_url }}">saumit paul</a></b>
+      <button type="button" id="nav-toggle" aria-label="menu" aria-expanded="false" aria-controls="nav-links"><svg class="i-menu" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="3" y1="6" x2="17" y2="6"/><line x1="3" y1="10" x2="17" y2="10"/><line x1="3" y1="14" x2="17" y2="14"/></svg><svg class="i-close" viewBox="0 0 20 20" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><line x1="5" y1="5" x2="15" y2="15"/><line x1="15" y1="5" x2="5" y2="15"/></svg></button>
       <div class="nav-links" id="nav-links">
-        <a href="{{ '/' | relative_url }}"{% if page.nav_active == 'home' %} class="cur"{% endif %}>Home</a>
-        <a href="{{ '/experience/' | relative_url }}"{% if page.nav_active == 'experience' %} class="cur"{% endif %}>Experience</a>
-        <a href="{{ '/#projects' | relative_url }}"{% if page.nav_active == 'projects' %} class="cur"{% endif %}>Projects</a>
-        <a href="{{ '/music/' | relative_url }}"{% if page.nav_active == 'music' %} class="cur"{% endif %}>Music</a>
-        <a href="{{ '/files/Resume.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">CV</a>
+        <a href="{{ '/experience/' | relative_url }}"{% if active == 'experience' %} class="cur" aria-current="page"{% endif %}>work</a>
+        <a href="{{ '/portfolio/' | relative_url }}"{% if active == 'projects' %} class="cur" aria-current="page"{% endif %}>projects</a>
+        <a href="{{ '/publications/' | relative_url }}"{% if active == 'publications' %} class="cur" aria-current="page"{% endif %}>publications</a>
+        <a href="{{ '/music/' | relative_url }}"{% if active == 'music' %} class="cur" aria-current="page"{% endif %}>music</a>
+        <a href="{{ '/files/Resume.pdf' | relative_url }}" target="_blank" rel="noopener noreferrer">resume</a>
+        <a href="{{ '/contact/' | relative_url }}"{% if active == 'contact' %} class="cur" aria-current="page"{% endif %}>contact</a>
       </div>
     </nav>
-  </div>
 
-  <div class="page-body">
-    {{ content }}
-  </div>
-
-  <div class="footer-shell">
-    <footer class="site-footer">
-      <div class="footer-links" style="margin-left:auto;">
-        <a href="https://github.com/5aumit" target="_blank" rel="noopener noreferrer">GitHub</a>
-        <a href="https://linkedin.com/in/saumitpaul" target="_blank" rel="noopener noreferrer">LinkedIn</a>
-        <a href="https://scholar.google.com/citations?user=zkD8v5AAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Scholar</a>
-        <a href="https://open.spotify.com/artist/199qedfQu4uIDI4CV0ApVi" target="_blank" rel="noopener noreferrer">Spotify</a>
-        <a href="https://music.apple.com/us/artist/saumit-paul/1515312420" target="_blank" rel="noopener noreferrer">Apple Music</a>
+    {% if is_home %}
+    <div class="hero wrap">
+      <h1>{{ page.headline }}</h1>
+      <img src="{{ '/images/saumit.jpg' | relative_url }}" alt="Saumit Paul">
+    </div>
+    {% else %}
+    <header class="phead wrap">
+      <a class="back-link" href="{{ back_url | relative_url }}">← {{ back_label }}</a>
+      {% if page.meta %}<p class="detail-meta">{{ page.meta }}</p>{% endif %}
+      <h1>{{ heading }}</h1>
+      {% if lede %}<p class="lede">{{ lede }}</p>{% endif %}
+      {% if page.links and page.links.size > 0 %}
+      <div class="actions">
+        {% for item in page.links %}<a class="action-btn{% if item.primary %} primary{% endif %}" href="{{ item.url }}" target="_blank" rel="noopener noreferrer">{{ item.label }} ↗</a>
+        {% endfor %}
       </div>
-    </footer>
+      {% endif %}
+    </header>
+    {% endif %}
+
+    <canvas id="c" aria-hidden="true"></canvas>
   </div>
 
-  <button class="scroll-top-btn" id="scroll-top-btn" type="button" aria-label="Scroll to top">↑ top</button>
+  {{ content }}
 
-  <script src="{{ '/assets/js/phaser.js' | relative_url }}" defer></script>
+  <footer class="wrap"><a href="https://github.com/5aumit" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a href="https://linkedin.com/in/saumitpaul" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+      <a href="https://scholar.google.com/citations?user=zkD8v5AAAAAJ&hl=en" target="_blank" rel="noopener noreferrer">Scholar</a>
+      <a href="https://open.spotify.com/artist/199qedfQu4uIDI4CV0ApVi" target="_blank" rel="noopener noreferrer">Spotify</a>
+      <a href="https://music.apple.com/us/artist/saumit-paul/1515312420" target="_blank" rel="noopener noreferrer">Apple Music</a>
+      <div class="foot-tools"><button type="button" id="pause-btn" class="foot-btn" aria-pressed="false">pause animation</button><div class="colors"><div class="menu" id="menu" hidden role="group" aria-label="color palettes"><button data-k="forest" aria-pressed="false"><i style="background:linear-gradient(135deg,#0e141e 50%,#0fae66 50%)"></i>forest</button>
+          <button data-k="clay" aria-pressed="true"><i style="background:linear-gradient(135deg,#71383f 50%,#b89c84 50%)"></i>clay</button>
+          <button data-k="plum" aria-pressed="false"><i style="background:linear-gradient(135deg,#3b1f47 50%,#eda0bc 50%)"></i>plum</button>
+          <button data-k="ink" aria-pressed="false"><i style="background:linear-gradient(135deg,#16294a 50%,#9dbdf0 50%)"></i>ink</button>
+          <button data-k="pine" aria-pressed="false"><i style="background:linear-gradient(135deg,#123329 50%,#f0aabf 50%)"></i>pine</button>
+          <button data-k="wine" aria-pressed="false"><i style="background:linear-gradient(135deg,#401627 50%,#f4b49a 50%)"></i>wine</button></div><button type="button" id="colors-btn" aria-expanded="false" aria-controls="menu"><i id="swatch"></i>colors</button></div></div></footer>
+  <button type="button" id="top-btn" aria-label="scroll to top" hidden>↑ top</button>
+
+  <script src="{{ '/assets/js/phaser.js' | relative_url }}"></script>
 </body>
 </html>
